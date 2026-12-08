@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/images/logo.webp" alt="SmartFeed logo" width="140">
+  <img src="assets/images/logo.png" alt="SmartFeed logo" width="160">
 </p>
 
 <h1 align="center">SmartFeed</h1>
@@ -29,15 +29,15 @@ water or feed is low when they walk to the coop. SmartFeed fixes that with two p
 
 ## Screenshots
 
-> These are placeholders. Put your images in [`docs/screenshots/`](docs/screenshots/) with these exact file names and they will show up here.
+Real screens from the app, running in demo mode with sample data from Choubert Poultry Farm.
 
-| Splash / Logo | Login | Owner Dashboard |
-|:---:|:---:|:---:|
-| ![Splash](docs/screenshots/01_splash.png) | ![Login](docs/screenshots/02_login.png) | ![Dashboard](docs/screenshots/03_dashboard.png) |
+| Splash | Welcome | Notifications | Login |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/01_splash.png" width="190"> | <img src="docs/screenshots/02_onboarding.png" width="190"> | <img src="docs/screenshots/03_notifications.png" width="190"> | <img src="docs/screenshots/04_login.png" width="190"> |
 
-| Feeding Schedule | Food & Water Levels | The Feeder (Hardware) |
-|:---:|:---:|:---:|
-| ![Schedule](docs/screenshots/04_schedule.png) | ![Levels](docs/screenshots/05_levels.png) | ![Hardware](docs/screenshots/06_hardware.jpg) |
+| Owner Dashboard | Feeding Schedule | Layer Zones | Inventory |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screenshots/05_dashboard.png" width="190"> | <img src="docs/screenshots/06_feeding.png" width="190"> | <img src="docs/screenshots/07_farm.png" width="190"> | <img src="docs/screenshots/08_inventory.png" width="190"> |
 
 ## Key Features
 
@@ -132,6 +132,22 @@ The app switches from demo mode to real data when it finds a Firebase config fil
 For the full setup (SHA-1, Google sign-in, Cloud Functions), see `docs/FULL_GUIDE.md`.
 
 ## The Arduino Feeder (Hardware)
+
+### Hardware Prototype (Demonstration Only)
+
+<p align="center">
+  <img src="docs/screenshots/09_hardware.png" alt="SmartFeed hardware prototype" width="420">
+</p>
+
+The hardware shown here is a **small prototype built for the capstone demonstration**. It proves that the full system works:
+the app sends a schedule, the ESP32 opens the feed gate, and the sensors report food and water levels back to the phone.
+
+**For a real farm installation**, the farm owner would need an investment of about **PHP 100,000** for a better, full-scale system. This covers:
+- Stronger feeders and motors for every layer zone, not just one
+- Weatherproof and dust-proof enclosures for the electronics
+- More food and water sensors, and better-quality parts
+- A stable power supply with battery backup for brownouts
+- Installation, wiring, and testing on the farm
 
 ### Parts
 
