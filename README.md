@@ -135,31 +135,55 @@ For the full setup (SHA-1, Google sign-in, Cloud Functions), see `docs/FULL_GUID
 
 ### Hardware Prototype (Demonstration Only)
 
+The hardware is a **small prototype built for the capstone demonstration**. It proves that the full system works:
+the app sends a schedule, the ESP32 opens the feed gate, and the sensors report the food and water levels back to the phone.
+
+**1. Prototype design.** The plan we drew before building: hopper on a wooden stand, orange PVC feed tube, actuator gate, wooden trough, and the electronics box.
+
 <p align="center">
-  <img src="docs/screenshots/09_hardware.png" alt="SmartFeed hardware prototype" width="420">
+  <img src="docs/screenshots/09_prototype_design.jpg" alt="SmartFeed prototype design" width="720">
 </p>
 
-The hardware shown here is a **small prototype built for the capstone demonstration**. It proves that the full system works:
-the app sends a schedule, the ESP32 opens the feed gate, and the sensors report food and water levels back to the phone.
+**2. Actual build.** The real feeder our team built and tested: blue food container on top, orange PVC feed line, and the electronics being wired.
 
-**For a real farm installation**, the farm owner would need an investment of about **PHP 100,000** for a better, full-scale system. This covers:
-- Stronger feeders and motors for every layer zone, not just one
-- Weatherproof and dust-proof enclosures for the electronics
-- More food and water sensors, and better-quality parts
+<p align="center">
+  <img src="docs/screenshots/10_actual_build.jpg" alt="SmartFeed actual hardware build" width="360">
+</p>
+
+**3. Wiring design.** How the ESP32, the L298N motor driver, the relay module, the sensors and the actuators connect.
+
+<p align="center">
+  <img src="docs/screenshots/11_wiring_design.jpg" alt="SmartFeed ESP32 wiring design" width="720">
+</p>
+
+### Hardware Items
+
+| # | Item | Description |
+|---|---|---|
+| 1 | **ESP32 30-pin DevKit** | The brain of the feeder. It connects to Wi-Fi, reads the schedule from Firebase, controls the motor and actuator, reads the sensors, and sends results back to the app. |
+| 2 | **L298N dual motor driver** | Lets the ESP32 control 12 V motors. Channel A moves the linear actuator (gate), channel B runs the DC motor. |
+| 3 | **12 V linear actuator** | Opens and closes the feed gate at the end of the PVC tube. The gate stays open longer for older chickens, so more feed comes out. |
+| 4 | **12 V DC motor** | Pushes the feed down the tube while the gate is open, so the feed does not get stuck. |
+| 5 | **4-channel relay module** | An electric switch. It turns the feeder power ON only during a feeding, then OFF again. |
+| 6 | **HC-SR04 ultrasonic sensor (food)** | Mounted on top of the food container, pointing down. It measures how full the container is and shows the food % in the app. |
+| 7 | **HC-SR04 ultrasonic sensor (water)** | Mounted above the water bucket. It measures the water level and shows the water % in the app (monitoring only). |
+| 8 | **Food container (hopper)** | Stores the chicken feed on top of the stand. Feed falls from here into the PVC tube. |
+| 9 | **Orange PVC feed tube (about 50 mm)** | Carries the feed from the container down to the trough. |
+| 10 | **Wooden food trough (about 120 cm)** | Where the feed lands and the chickens eat. |
+| 11 | **Water bucket** | The chickens' water supply, checked by the water sensor. |
+| 12 | **Wooden stand and frame** | Holds the food container up high (about 75 cm) so feed flows down by gravity. |
+| 13 | **Electronics box** | Keeps the ESP32, motor driver, relays and wires safe from dust and water. |
+| 14 | **12 V battery / power supply (3 A or more)** | Powers the motor, the actuator and the relays. The ESP32 runs on 5 V USB. |
+| 15 | **Resistors, breadboard, jumper wires** | Voltage divider for the sensors (5 V to 3.3 V) and all the connections. |
+
+### Budget for a Real Farm System
+
+This prototype is for **demonstration only**. If the farm owner wants to invest in a better, full-scale system for the whole farm, it needs about **PHP 100,000**. This covers:
+- Stronger feeders and motors for **every** layer zone, not just one
+- Weatherproof and dust-proof boxes for the electronics
+- More food and water sensors, and better-quality, longer-lasting parts
 - A stable power supply with battery backup for brownouts
 - Installation, wiring, and testing on the farm
-
-### Parts
-
-| Part | Job |
-|---|---|
-| ESP32 30-pin DevKit | The brain: Wi-Fi, schedule, sensors |
-| L298N dual motor driver | Channel A drives the gate actuator, channel B drives the circulator motor |
-| 12 V linear actuator | Opens and closes the feed gate |
-| 12 V DC motor | Pushes the feed down while the gate is open |
-| 4-channel relay module | Switches feeder power during each feeding |
-| 2x HC-SR04 ultrasonic sensor | Measures the food level and the water level |
-| 12 V power supply (3 A or more), 5 V USB supply, resistors for the voltage divider, jumper wires | Power and signals |
 
 ### Pin Map
 
