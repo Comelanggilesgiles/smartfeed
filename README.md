@@ -242,4 +242,4 @@ cd functions && npm install && npm test   # Cloud Functions tests
 
 ## Author
 
-Made by **[Comelanggilesgiles](https://github.com/Comelanggilesgiles)** as a capstone project for ITP 414L, Asian Development Foundation College.
+Made by **[Comelanggilesgiles,Von Machier contreras](https://github.com/Comelanggilesgiles)** as a capstone project for ITP 414L, Asian Development Foundation College.
